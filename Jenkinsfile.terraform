@@ -13,31 +13,17 @@ pipeline {
             }
         }
 
-        stage('Terraform Init') {
+        stage('Terraform lifecycle') {
             steps {
                 dir('tf') {
                     sh 'terraform init'
-                }
-            }
-        }
-
-        stage('Terraform Validate') {
-            steps {
-                dir('tf') {
                     sh 'terraform validate'
-                }
-            }
-        }
-
-        stage('Terraform Plan') {
-            steps {
-                dir('tf') {
                     sh 'terraform plan'
-                }
-            }
-        }
-    }
-
+                    sh 'terraform apply -auto-approve'
+                    sh 'terraform destroy -auto-approve'
+               }
+}
+}
     post {
 
         success {
