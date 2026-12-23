@@ -1,0 +1,17 @@
+# Terraform providers
+.terraform/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Terraform plans
+tfplan
+*.tfplan
+
+# Crash logs
+crash.log
+
+# Sensitive variables
+*.auto.tfvars
+terraform.tfvars
