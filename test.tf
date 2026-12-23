@@ -6,9 +6,7 @@ resource "local_file" "testfile" {
 
 
 
-data "local_file" "foo" {
-  filename = "/home/bhanu/batch14/free.sh"
-}
+
 
 output final_out {
  value =  local.content
