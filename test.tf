@@ -4,10 +4,6 @@ resource "local_file" "testfile" {
   content  = local.content
 }
 
-
-
-
-
 output final_out {
  value =  local.content
 
