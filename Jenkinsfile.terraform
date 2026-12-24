@@ -27,15 +27,15 @@ pipeline {
                     sh 'terraform init'
                     sh 'terraform validate'
                     echo 'environmennt injection'
-                  
+                   withEnv(['TF_VAR_content=this is ENV Injection']) {
+                    sh 'terraform init'
+                    sh 'terraform apply -auto-approve'
+                    }
                     echo 'this is inline injection'
                     sh 'terraform apply -auto-approve -var-file /var/lib/jenkins/workspace/tf-injection/abc.tfvars'
                     sh 'terraform apply -auto-approve -var content="this is inline CLI"'
 
-                      withEnv(['TF_VAR_content=Hello from Jenkins']) {
-                    sh 'terraform init'
-                    sh 'terraform apply -auto-approve'
-                    }
+                     
                                  
  }
 }
