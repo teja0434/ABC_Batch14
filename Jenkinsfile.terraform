@@ -26,7 +26,8 @@ pipeline {
                 
                     sh 'terraform init'
                     sh 'terraform validate'
-                    
+                    echo 'environmennt injection'
+                    sh 'export TF_VAR_content="this is env injection"'
                     echo 'this is inline injection'
                     sh 'terraform apply -auto-approve -var-file /var/lib/jenkins/workspace/tf-injection/abc.tfvars'
                     sh 'terraform apply -auto-approve -var content="this is inline CLI"'
