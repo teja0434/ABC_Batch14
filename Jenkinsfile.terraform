@@ -12,6 +12,15 @@ pipeline {
                 checkout scm 
             }
         }
+        stage('Check Terraform Environment') {
+    steps {
+        sh 'whoami'
+        sh 'pwd'
+        sh 'which terraform'
+        sh 'ls -l /home/bhanu/abc.properties'
+        sh 'ls -ld /home/bhanu'
+    }
+}
 
         stage('Terraform lifecycle') {
             steps {
