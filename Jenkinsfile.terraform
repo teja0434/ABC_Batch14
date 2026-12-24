@@ -32,7 +32,7 @@ pipeline {
                     sh 'terraform apply -auto-approve'
                     }
                     echo 'this is inline injection'
-                    sh 'terraform apply -auto-approve -var-file="vars.tf"'
+                    sh 'terraform apply -auto-approve -var-file="abc.properties"'
                     sh 'terraform apply -auto-approve -var content="this is inline CLI"'
 
                      
