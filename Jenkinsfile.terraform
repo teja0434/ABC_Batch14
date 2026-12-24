@@ -17,8 +17,7 @@ pipeline {
         sh 'whoami'
         sh 'pwd'
         sh 'which terraform'
-        sh 'ls -l /home/bhanu/abc.properties'
-        sh 'ls -ld /home/bhanu'
+        sh 'ls -l /var/lib/jenkins/workspace/tf-injection/abc.tfvars'
     }
 }
 
