@@ -28,7 +28,6 @@ pipeline {
                     sh 'terraform init'
                     sh 'terraform validate'
                     
-                    
                     echo 'this is inline injection'
                     sh 'terraform apply -auto-approve -var content="this is inline CLI"'
                                  
