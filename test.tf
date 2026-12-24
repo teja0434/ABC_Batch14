@@ -11,6 +11,6 @@ data "local_file" "foo" {
 }
 
 output final_out {
- value =  local.content
+ value =  var.content
 
 }
