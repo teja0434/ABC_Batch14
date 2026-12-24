@@ -5,6 +5,6 @@ resource "local_file" "testfile" {
 }
 
 output final_out {
- value =  local.content
+ value =  var.content
 
 }
